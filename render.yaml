@@ -81,6 +81,20 @@ services:
         sync: false
       - key: SMTP_USER
         sync: false
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+
+  - type: web
+    name: urbus-location-service
+    runtime: docker
+    dockerfilePath: ./dockerfiles/Dockerfile.location-service
+    dockerContext: ./location-service
+    plan: free
+    healthCheckPath: /urbus/v1/health
+    envVars:
+      - key: URI_MONGODB
       - key: SMTP_PASSWORD
         sync: false
       - key: SMTP_FROM_EMAIL

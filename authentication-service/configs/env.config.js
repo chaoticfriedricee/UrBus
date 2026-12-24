@@ -44,6 +44,13 @@ const config = {
     refreshExpirationDays: parseInt(process.env.JWT_REFRESH_EXPIRATION_DAYS, 10) || 7,
   },
 
+  // Administrador inicial; sin SEED_ADMIN_PASSWORD no se crea
+  seedAdmin: {
+    username: process.env.SEED_ADMIN_USERNAME || 'admin',
+    email: process.env.SEED_ADMIN_EMAIL || 'admin@local.com',
+    password: process.env.SEED_ADMIN_PASSWORD,
+  },
+
   cloudinary: {
     cloudName: process.env.CLOUDINARY_CLOUD_NAME,
     apiKey: process.env.CLOUDINARY_API_KEY,
