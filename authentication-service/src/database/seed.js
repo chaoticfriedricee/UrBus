@@ -3,9 +3,11 @@ const passwordHashService = require('../services/password-hash.service');
 const RoleConstants = require('../utils/role-constants');
 const { generateUserId } = require('../utils/uuid-generator');
 const logger = require('../../configs/logger.configuration');
+const config = require('../../configs/env.config');
 
 /**
  * Siembra roles base y un usuario administrador si la base de datos está vacía.
+ * El administrador solo se crea si SEED_ADMIN_PASSWORD está definida.
  * Equivalente a Persistence/Data/DataSeeder.cs.
  */
 async function seedAsync() {
@@ -22,6 +24,12 @@ async function seedAsync() {
 
   const userCount = await User.count();
   if (userCount === 0) {
+    const { username, email, password } = config.seedAdmin;
+    if (!password) {
+      logger.warn('SEED_ADMIN_PASSWORD no está configurado: no se creó el usuario administrador semilla');
+      return;
+    }
+
     const adminRole = await Role.findOne({ where: { name: RoleConstants.ADMIN_ROLE } });
     if (adminRole) {
       const userId = generateUserId();
@@ -30,9 +38,9 @@ async function seedAsync() {
         id: userId,
         name: 'Admin User',
         surname: 'Admin Surname',
-        username: 'admin',
-        email: 'admin@local.com',
-        password: await passwordHashService.hashPassword('UrBus!'),
+        username,
+        email: email.toLowerCase(),
+        password: await passwordHashService.hashPassword(password),
         status: true,
       });
 
