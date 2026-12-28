@@ -81,40 +81,16 @@ services:
         sync: false
       - key: SMTP_USER
         sync: false
-      - key: SEED_ADMIN_EMAIL
-        sync: false
-      - key: SEED_ADMIN_PASSWORD
-        sync: false
-
-  - type: web
-    name: urbus-location-service
-    runtime: docker
-    dockerfilePath: ./dockerfiles/Dockerfile.location-service
-    dockerContext: ./location-service
-    plan: free
-    healthCheckPath: /urbus/v1/health
-    envVars:
-      - key: URI_MONGODB
       - key: SMTP_PASSWORD
         sync: false
       - key: SMTP_FROM_EMAIL
         sync: false
       - key: SMTP_FROM_NAME
         sync: false
-      - key: MAP_STYLE_URL
-        value: https://tiles.openfreemap.org/styles/liberty
-      - key: OSRM_URL
+      - key: SEED_ADMIN_EMAIL
         sync: false
-      - key: GPS_STALE_AFTER_MS
-        value: "20000"
-      - key: ROUTE_DEVIATION_METERS
-        value: "100"
-      - key: ROUTE_REROUTE_COOLDOWN_MS
-        value: "30000"
-      - key: ARRIVAL_RADIUS_METERS
-        value: "50"
-      - key: ARRIVAL_MAX_GPS_ACCURACY_METERS
-        value: "35"
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
 
   - type: web
     name: urbus-passenger-service
@@ -176,3 +152,17 @@ services:
         value: https://tiles.openfreemap.org/styles/liberty
       - key: PASSENGER_SERVICE_URL
         sync: false
+      - key: MAP_STYLE_URL
+        value: https://tiles.openfreemap.org/styles/liberty
+      - key: OSRM_URL
+        sync: false
+      - key: GPS_STALE_AFTER_MS
+        value: "20000"
+      - key: ROUTE_DEVIATION_METERS
+        value: "100"
+      - key: ROUTE_REROUTE_COOLDOWN_MS
+        value: "30000"
+      - key: ARRIVAL_RADIUS_METERS
+        value: "50"
+      - key: ARRIVAL_MAX_GPS_ACCURACY_METERS
+        value: "35"
