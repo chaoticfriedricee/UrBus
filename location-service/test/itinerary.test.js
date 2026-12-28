@@ -13,7 +13,7 @@ process.env.ITINERARY_JSON_FALLBACK = 'true';
 const fallbackStoragePath = path.join(tmpdir(), `urbus-itinerary-test-${randomUUID()}.json`);
 process.env.ITINERARY_JSON_FALLBACK_PATH = fallbackStoragePath;
 
-const { signToken, verifyToken } = await import('../src/itinerary/itinerary.auth.js');
+const { signToken, verifyToken } = await import('./helpers/tokens.js');
 const { createServer } = await import('../configs/app.js');
 const prefix = `itinerary-${randomUUID()}`;
 const groupA = `${prefix}-a`;
